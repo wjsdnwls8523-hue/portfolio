@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    아이디 : <input type="text" id="userid" name="userid"><br>
+    비밀번호 : <input type="text" id="passwd" name="passwd"><br>
+    <form action="aa.html" name="frm" method="get">
+        <input type="submit" value="로그인">
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded",() =>{
+        document.querySelector("form[name='frm']").addEventListener("submit", formCheck);
+        });
+
+        
+        function formCheck(event){
+            event.preventDefault(); 
+
+            const userid = document.getElementById("userid").value;
+            const passwd = document.getElementById("passwd").value;
+
+            console.log(userid, passwd);
+
+            if(userid === "tom" && passwd === "111"){
+                alert("로그인 성공")}
+            
+            else{
+                alert("로그인 실패")};
+        };
+    </script>
+</body>
+</html>

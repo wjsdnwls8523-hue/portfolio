@@ -1,0 +1,17 @@
+{% extends "base.html" %} <!-- 상속을 받는다 -->
+
+{% block title %}조건문{% endblock %}
+
+{% block content %}
+    <h3>조건 처리 연습</h3>
+    
+    {% if score >=90 %}
+        <p style="color:blue;">성적 : {{score}} -> A 등급</p>
+    {% elif score >=80 %} 
+        <p style="color:green">성적 : {{score}} -> B 등급</p>
+    {% else  %} 
+        <p style="color:red">성적 : {{score}} -> C 등급</p>
+
+
+    {% endif %}
+    {% endblock %}
