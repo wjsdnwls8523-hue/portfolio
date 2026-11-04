@@ -40,7 +40,7 @@ print('p[:3](확률) :', p[:3])
 
 #시각화 
 plt.figure(figsize=(8,5))
-plt.plot(x, p, label='sigmoid(z)', color='blue')
+plt.scatter(x, p, label='sigmoid(z)', color='blue')
 plt.axhline(0.5, color='red', linestyle='--')
 plt.title('z=wx+b --> sigmoid --> 확률(이항)')
 plt.xlabel('x(입력값)')
@@ -48,3 +48,13 @@ plt.ylabel('p(확률값)')
 plt.grid(True)
 plt.legend()
 plt.show()
+
+#로지스틱 회귀분석은 독립변수와 범ㅈ형 종속벼수의 관계를 학습하여 분류를 수행하는 알고리즘이다.
+#독립변수에 학습된 가중치와 절편을 적용하여  z= wx + b를 계산한다.
+#이 값은 확률 자체가 아니라 로그 오즈 값으로, -무한대부터 +무한대까지의 실수 범위를 가진다.
+#이후 시그모이드 함수를 적용하여 0과 1사이의 확률을 구하고,
+#일반적으로 0.5를 기준으로 클래스를 분류한다.
+
+#X -> wx+b(이미 로짓 값) -> 시그모이드 -> 확률 -> 클래스 분류 
+#로지스틱 회귀는 wx+b를 계산하기 전에 선형회귀의 추세선을 별도로 학습하는 것이 아니라
+#학습 과정에서 분류에 적합한 가중치 w와 절편 b를 직접 추정한다.
