@@ -8,6 +8,7 @@ import torch.optim as optim
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import r2_score
+import koreanize_matplotlib
 
 # 데이터 : feature, label은 2차원 형태로 입력
 # PyTorch의 Linear 계층은 입력 shape을 보통 (데이터갯수, feature수) 형태로 받음
@@ -52,9 +53,23 @@ for epoch in range(epochs):
     indices = torch.randperm(len(x_tensor))     # x_data 인덱스를 무작위 순서로 섞음
     total_loss = 0
 
-    for idx in indices:
-        x_batch = x_tensor[idx].unsqueeze(0) # [3,4] -> [[3,4]]
-        y_batch = y_tensor[idx].unsqueeze(0)
+    #for idx in indices:
+    #    x_batch = x_tensor[idx].unsqueeze(0) # [3,4] -> [[3,4]]
+    #    y_batch = y_tensor[idx].unsqueeze(0)
+    for i in range(0, len(x_tensor), batch_size):
+        #batch_size 만큼 인덱스를 슬라이싱 
+        batch_indices = indices[i:i + batch_size]
+
+        x_batch = x_tensor[batch_indices]
+        y_batch = y_tensor[batch_indices]
+
+        # 첫번째 epoch에서 배치 구성 확인하기 
+        if epoch ==0:
+            print('batch_indices :', batch_indices)
+            print('x_batch :', x_batch)
+            print('y_batch :', y_batch)
+            print('x_batch shape :', x_batch.shape)
+            print('~~~' * 10)
 
         pred = model(x_batch) # 1) 예측값 계산 : 내부적으로 weight * x + bias 계산
         loss = criterion(pred, y_batch) # 2) 손실값 계산(틀린 정도)
@@ -83,6 +98,23 @@ print('real :', ydata.ravel())
 
 print('결정 계수(설명력) :', r2_score(ydata, pred))
 
+# 시각화 
+plt.scatter(xdata, ydata, color='r', marker='o', label='실제 데이터')
+plt.plot(xdata, pred, 'b--', label='예측 회귀선')
+plt.xlabel('feature')
+plt.ylabel('label')
+plt.legend()
+plt.show()
+
+# 새로운 값으로 예측
+new_x = np.array([1.5, 5.7,-3.0], dtype='float32').reshape(-1,1)
+new_x_tensor = torch.tensor(new_x, dtype=torch.float32)
+
+with torch.no_grad():   # 학습이 끝난 상태이므로 역전파 X
+    new_pred_tensor = model(new_x_tensor)
+
+new_pred = new_pred_tensor.numpy()
+print("새값 예측 결과 :", new_pred.ravel())
 
 
 
