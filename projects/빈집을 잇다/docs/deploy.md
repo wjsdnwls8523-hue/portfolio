@@ -52,7 +52,7 @@ mariadb -h <HOST> -P <PORT> -u avnadmin -p --ssl-ca=backend/certs/aiven-ca.pem -
 
 ## 4. Vercel 배포
 
-1. https://vercel.com 에서 GitHub 계정으로 로그인하고 **Add New → Project** 로 `wjsdnwls8523-hue/coding` 저장소를 import 합니다.
+1. https://vercel.com 에서 GitHub 계정으로 로그인하고 **Add New → Project** 로 `wjsdnwls8523-hue/portfolio` 저장소를 import 합니다.
 2. Framework Preset은 **Flask** (자동 감지되면 그대로) 로 둡니다. Root Directory는 `projects/빈집을 잇다` 입니다.
 3. **Environment Variables** 에 아래 값을 넣습니다. 비밀번호와 키는 여기서만 입력합니다.
 

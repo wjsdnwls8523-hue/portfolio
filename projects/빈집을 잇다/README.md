@@ -92,8 +92,8 @@
 
 ### ① 저장소 받기
 ```bash
-git clone https://github.com/wjsdnwls8523-hue/coding.git
-cd "coding/projects/빈집을 잇다"
+git clone https://github.com/wjsdnwls8523-hue/portfolio.git
+cd "portfolio/projects/빈집을 잇다"
 ```
 
 ### ② 파이썬 환경 만들기
