@@ -1,8 +1,0 @@
-# phase 1 (네트워크 O) 에서 설치된다. 채점 서버에 GPU 가 없으면
-# torch 는 CPU 휠로 충분하다 — 설치 시간을 줄이려면 아래 주석을 해제할 것.
-# --extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.5
-transformers>=5.0
-shapely>=2.0
-pillow>=10.0
-numpy>=2.0
