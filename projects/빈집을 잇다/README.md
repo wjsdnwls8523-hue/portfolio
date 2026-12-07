@@ -53,6 +53,20 @@
 | C | 서지범 | 카드 정보 탭 (상권·시공 업체·담당 부서) | `routes/stores.py`, `routes/contractors.py`, `partials/card_tabs.html`, `js/card_tabs.js` |
 | D | 김민채 | 행동 기록·대시보드·관리 | `routes/events.py`, `routes/trends.py`, `routes/admin.py`, `routes/manage.py`, `dashboard.html`, `manage/` |
 
+### 전우진이 만든 백엔드 (메인·지도)
+
+지도에서 시군 → 리·동 → 빈집 → 주변 상가로 좁혀 가는 API를 Flask와 SQL로 구현했습니다. (`routes/houses.py`, `routes/main.py`)
+
+| API | 기능 |
+| --- | --- |
+| `GET /api/regions` | 시군 목록, 빈집 수, 지도 중심 좌표 |
+| `GET /api/regions/<시군코드>/clusters` | 리·동별 빈집 수 (지도 숫자 원), 등급 필터 |
+| `GET /api/houses` | 리·동의 빈집 목록 |
+| `GET /api/houses/<id>` | 빈집 상세, 로그인 시 찜 여부 |
+| `GET /api/houses/<id>/stores` | 주변 반경 안의 가게 수와 가까운 가게, 업종 필터 |
+
+메인 화면은 인기 지역 기능이 실패해도 화면은 정상으로 뜨도록 처리했습니다.
+
 데이터 구축 단계 역할
 - A: 빈집 원본 통합·정제 (`vacant_house`)
 - B: 지역 단위 정리·좌표 변환 (`region`)
