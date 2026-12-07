@@ -1,4 +1,3 @@
-# Web-project
 # 빈집을 잇다
 
 > 농어촌 빈집의 위치와 지역 상권 데이터를 보여주는 지도 기반 웹 서비스를 제공합니다.
@@ -79,22 +78,22 @@
 
 ### ① 저장소 받기
 ```bash
-git clone https://github.com/Mindy12-ux/Web-project.git
-cd Web-project
+git clone https://github.com/wjsdnwls8523-hue/coding.git
+cd "coding/projects/빈집을 잇다"
 ```
 
 ### ② 파이썬 환경 만들기
 ```bash
 conda create -n binjip python=3.13
 conda activate binjip
-pip install flask pymysql python-dotenv
+pip install -r requirements.txt
 ```
 
 ### ③ 데이터베이스 만들기
 1. MariaDB를 설치하고 실행.
 2. HeidiSQL로 접속한 뒤 아래 둘 중 하나를 실행.
-   - 테이블 + 데이터 한 번에: 팀 백업 파일 `itda_backup.sql`을 열어 전체 실행(F9)
-   - 테이블 구조만: `db/itda_schema.sql` 전체 실행 (내용은 [5. 테이블 생성 SQL](#5-테이블-생성-sql) 참고)
+   - 테이블 구조: `db/itda_schema.sql` 전체 실행 (내용은 [5. 테이블 생성 SQL](#5-테이블-생성-sql) 참고)
+   - 데이터: `db/`의 `insert_*.sql`, `load_*.py` 등으로 입력 (회원 정보가 든 DB 백업은 저장소에 포함하지 않음)
 
 ### ④ `.env` 파일 만들기
 프로젝트 최상위 폴더(`backend/`와 같은 위치)에 `.env` 파일을 만들고 자기 환경에 맞게 항목을 채워넣는다.
@@ -133,7 +132,7 @@ flask --app backend/app run --debug
 
 ### 폴더 구조
 ```
-Web-project/
+빈집을 잇다/
 ├── backend/
 │   ├── app.py            # Flask 시작점 (Blueprint 등록)
 │   ├── db.py             # DB 연결 get_conn()
@@ -141,8 +140,11 @@ Web-project/
 │   │                     #   contractors, events, trends, admin, manage)
 │   ├── templates/        # Jinja2 화면
 │   └── static/           # css, js, img
-├── db/                   # 테이블 생성 SQL
-├── scripts/              # 데이터 적재·테스트 기록 스크립트
+├── api/                  # Vercel 배포용 진입점
+├── db/                   # 테이블 생성·데이터 입력
+├── scripts/              # 데이터 수집·정제
+├── data/                 # 정제된 CSV
+├── docs/                 # 배포 안내, 데이터 출처, 발표 정리
 └── .env                  # 개인 설정 (커밋 금지)
 ```
 
