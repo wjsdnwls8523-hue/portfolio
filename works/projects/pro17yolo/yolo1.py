@@ -112,3 +112,40 @@ print('mAP@50:', metrics.box.map50)  # mAP@50 출력          0.8613526268593246
 print('mAP@75:', metrics.box.map75)    # mAP@75 출력        0.6981769605531981
 print('mAP@50:95:', metrics.box.map)  # mAP@50:95 출력      0.6371045973592719
 print('-----------------')
+
+#감지된 이미지에 박스 채우기 
+image=cv2.cvtColor(image, cv2.COLOR_RGB2BGR)  # OpenCV는 BGR 형식 사용
+
+dog_detected = False
+
+for result in results:
+    try:
+        for box in result.boxes:
+            #print(box)
+            x1, y1, x2, y2 = map(int, box.xyxy[0])  # 좌표를 정수로 변환
+            print(x1, y1, x2, y2)
+
+            label = result.names[int(box.cls[0])]  # 클래스 이름 가져오기
+            print(label)
+            print('box.conf:', box.conf[0])  # 신뢰도 출력
+            confidence = box.conf[0].item()  # 신뢰도를 float로 변환
+            print('confidence:', confidence)
+
+            if label == 'dog' and confidence > 0.4:
+                dog_detected = True
+
+            # 박스 그리기
+            cv2.rectangle(image, (x1, y1), (x2, y2), (0, 255, 0), 2)  # 초록색 박스
+
+            # 클래스, 신뢰도 텍스트 출력 
+            cv2.putText(image, f'{label} {confidence:.2f}', (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+
+    except Exception as e:
+        print("결과 처리 중 오류 발생:", e)
+
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))  # BGR을 RGB로 변환하여 표시
+plt.axis('off')
+plt.show()
+
+# 감지 결과 이미지 파일로 저장 
+cv2.imwrite('output.jpg', image)
