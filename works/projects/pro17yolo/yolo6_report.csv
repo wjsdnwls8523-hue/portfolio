@@ -1,0 +1,9 @@
+﻿image,object_count,classes,avg_confidence
+dog.jpg,2,dog,0.705
+petimage.jpg,3,dog,0.682
+street_cat.jpg,3,"cat, dog",0.691
+street_dog.jpg,1,dog,0.926
+bus.jpg,5,"bus, person",0.837
+image1.jpg,2,person,0.636
+image2.jpg,4,"handbag, person",0.572
+image3.jpg,6,"car, motorcycle, person",0.645
