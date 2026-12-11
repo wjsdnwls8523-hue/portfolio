@@ -136,7 +136,7 @@ plt.title(f'감지된 사람 수: {person_count}명')
 plt.show()
 
 print('\n이미지 복수 처리 --------')
-image_paths = ['yolo_imgs/image1.jpg', 'yolo_imgs/image2.jpg']  # 이미지 파일 경로 리스트
+image_paths = ['yolo_imgs/image1.jpg', 'yolo_image2.jpg']  # 이미지 파일 경로 리스트
 results = model(image_paths)  # 이미지 복수 처리
 
 # 1행 2열로 시각화 
